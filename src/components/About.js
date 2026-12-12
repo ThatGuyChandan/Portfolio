@@ -73,7 +73,7 @@ const About = () => {
               </ul>
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center mt-6">
                 <a
-                  href="https://drive.google.com/file/d/1_AJNNN7y-HRSwtNNvmXildFMCjsufxD2/view?usp=sharing"
+                  href="https://drive.google.com/file/d/1hLYZvLThBsobtXyW2b0W1OhRZ6Kl0KSC/view?usp=sharing"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-center bg-blue-500 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg shadow-md transition-all duration-300 hover:scale-105 gap-2"
