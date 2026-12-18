@@ -14,14 +14,14 @@ const Home = () => {
       id="home"
       className="relative min-h-screen pt-24 overflow-hidden bg-slate-950"
     >
-      {/* Background gradient layers - inspiration style */}
+      {/* Background gradient layers - GPU friendly radial glow */}
       <motion.div
         style={{ y: ySlow }}
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[1200px] h-[1200px] rounded-full bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.25),transparent_60%)] blur-3xl"
+        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[1200px] h-[1200px] rounded-full bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.22),transparent_60%)] will-change-transform"
       />
       <motion.div
         style={{ y: yFast }}
-        className="pointer-events-none absolute top-20 right-0 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.18),transparent_60%)] blur-2xl"
+        className="pointer-events-none absolute top-20 right-0 w-[700px] h-[700px] rounded-full bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.16),transparent_60%)] will-change-transform"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center min-h-[90vh]">
@@ -96,7 +96,7 @@ const Home = () => {
 
         {/* Right Side - Image (50%) */}
         <div className="relative h-[300px] md:h-[480px] lg:h-[560px] rounded-2xl overflow-hidden border border-white/10 bg-slate-800/40">
-          <img src={`${process.env.PUBLIC_URL}/assets/me.png`} alt="Chandan Thakur" className="absolute inset-0 w-full h-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}assets/me.png`} alt="Chandan Thakur" className="absolute inset-0 w-full h-full object-cover" />
           {/* Subtle overlay for readability */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/30 via-transparent to-transparent z-10" />
         </div>
