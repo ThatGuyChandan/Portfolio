@@ -2,6 +2,7 @@ import React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Typewriter from "typewriter-effect";
 import { FiGithub, FiLinkedin, FiCode } from "react-icons/fi";
+import { Link as ScrollLink } from "react-scroll";
 
 const Home = () => {
   const { scrollY } = useScroll();
@@ -34,9 +35,9 @@ const Home = () => {
             <Typewriter
               options={{
                 strings: [
-                  "Web Developer",
+                  "Software Developer",
                   "Problem Solver",
-                  "Tech Enthusiast",
+                  "Tech Explorer",
                 ],
                 autoStart: true,
                 loop: true,
@@ -46,23 +47,27 @@ const Home = () => {
             />
           </div>
           <p className="text-lg text-white/75 max-w-xl">
-            I build exceptional digital experiences that make an impact. 
-            Specializing in creating responsive, user-friendly web applications 
-            with modern technologies.
+            I build fast, thoughtful software across the stack exploring new
+            technologies, solving hard problems, and turning ideas into
+            real world products.
           </p>
           <div className="flex gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center rounded-lg bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 transition-colors shadow-lg shadow-blue-500/25"
+            <ScrollLink
+              to="projects"
+              smooth={true}
+              duration={500}
+              className="inline-flex items-center justify-center rounded-lg bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 transition-colors shadow-lg shadow-blue-500/25 cursor-pointer"
             >
               View Projects
-            </a>
-            <a
-              href="#about"
-              className="inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white px-5 py-3 transition-colors"
+            </ScrollLink>
+            <ScrollLink
+              to="about"
+              smooth={true}
+              duration={500}
+              className="inline-flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-white px-5 py-3 transition-colors cursor-pointer"
             >
               About Me
-            </a>
+            </ScrollLink>
           </div>
           
           {/* Social Links */}

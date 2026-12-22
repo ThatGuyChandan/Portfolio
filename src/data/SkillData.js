@@ -1,5 +1,5 @@
-import { FaJava, FaPython, FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaAws, FaDocker, FaGitAlt, FaSlack, FaBootstrap, FaRobot, FaWordpress, FaFigma, FaAngular, FaLinux } from 'react-icons/fa';
-import { SiJavascript, SiCplusplus, SiTailwindcss, SiRedux, SiExpress, SiMongodb, SiPostgresql, SiNetlify, SiVercel, SiPostman, SiRender, SiTypescript, SiRedis, SiTerraform, SiFirebase, SiAppwrite, SiNestjs, SiFlask } from 'react-icons/si';
+import { FaJava, FaPython, FaHtml5, FaCss3Alt, FaReact, FaNodeJs, FaAws, FaDocker, FaGitAlt, FaSlack, FaBootstrap, FaRobot, FaWordpress, FaFigma, FaAngular, FaLinux, FaDatabase, FaTerminal } from 'react-icons/fa';
+import { SiJavascript, SiCplusplus, SiTailwindcss, SiRedux, SiExpress, SiMongodb, SiPostgresql, SiNetlify, SiVercel, SiPostman, SiRender, SiTypescript, SiRedis, SiTerraform, SiFirebase, SiAppwrite, SiNestjs, SiFlask, SiGo } from 'react-icons/si';
 
 const skillData = [
   // Languages
@@ -21,7 +21,7 @@ const skillData = [
   { id: 12, skill: "Express", category: "Backend", level: "Advanced", icon: <SiExpress /> },
 
   // Database
-  { id: 13, skill: "SQL", category: "Database", level: "Advanced", icon: null }, // No specific icon for SQL
+  { id: 13, skill: "SQL", category: "Database", level: "Advanced", icon: <FaDatabase /> },
   { id: 14, skill: "MongoDB", category: "Database", level: "Advanced", icon: <SiMongodb /> },
   { id: 15, skill: "PostgreSQL", category: "Database", level: "Intermediate", icon: <SiPostgresql /> },
 
@@ -36,7 +36,7 @@ const skillData = [
   { id: 21, skill: "Git", category: "Tools", level: "Advanced", icon: <FaGitAlt /> },
   { id: 22, skill: "Slack", category: "Tools", level: "Advanced", icon: <FaSlack /> },
   { id: 23, skill: "Postman", category: "Tools", level: "Advanced", icon: <SiPostman /> },
-  { id: 24, skill: "Cursor", category: "Tools", alt: "editor", level: "Advanced", icon: null }, // No specific icon for Cursor
+  { id: 24, skill: "Cursor", category: "Tools", alt: "editor", level: "Advanced", icon: <FaTerminal /> },
   { id: 25, skill: "ChatGPT", category: "Tools", alt: "ai", level: "Advanced", icon: <FaRobot /> },
   { id: 26, skill: "WordPress", category: "Tools", level: "Intermediate", icon: <FaWordpress /> },
   { id: 27, skill: "Figma", category: "Tools", level: "Intermediate", icon: <FaFigma /> },
@@ -49,6 +49,7 @@ const skillData = [
   { id: 34, skill: "Appwrite", category: "Cloud/DevOps", level: "Intermediate", icon: <SiAppwrite /> },
   { id: 35, skill: "NestJS", category: "Backend", level: "Intermediate", icon: <SiNestjs /> },
   { id: 36, skill: "Flask", category: "Backend", level: "Intermediate", icon: <SiFlask /> },
+  { id: 37, skill: "Golang", category: "Languages", level: "Intermediate", icon: <SiGo /> },
 ];
 
 export default skillData;
