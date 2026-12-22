@@ -20,7 +20,7 @@ function Nav() {
       const isScrolled = window.scrollY > 0;
       setScrolled(isScrolled);
   
-      const sections = ['home', 'about', 'skills', 'certificates', 'experience', 'projects'];
+      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'certificates'];
       const scrollPosition = window.scrollY + 100;
   
       for (const section of sections) {
@@ -115,19 +115,6 @@ function Nav() {
                 Skills
               </ScrollLink>
               <ScrollLink
-                to="certificates"
-                smooth={true}
-                duration={500}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 cursor-pointer ${
-                  theme === 'dark'
-                    ? 'text-neutral-300 hover:text-white hover:bg-gray-800'
-                    : 'text-neutral-700 hover:text-gray-900 hover:bg-neutral-100'
-                } ${activeLink === "certificates" ? (theme === 'dark' ? 'text-white bg-gray-800' : 'text-gray-900 bg-neutral-100') : ''}`}
-                onClick={() => handleLinkClick("certificates")}
-              >
-                Certification
-              </ScrollLink>
-              <ScrollLink
                 to="experience"
                 smooth={true}
                 duration={500}
@@ -152,6 +139,19 @@ function Nav() {
                 onClick={() => handleLinkClick("projects")}
               >
                 Projects
+              </ScrollLink>
+              <ScrollLink
+                to="certificates"
+                smooth={true}
+                duration={500}
+                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors duration-300 cursor-pointer ${
+                  theme === 'dark'
+                    ? 'text-neutral-300 hover:text-white hover:bg-gray-800'
+                    : 'text-neutral-700 hover:text-gray-900 hover:bg-neutral-100'
+                } ${activeLink === "certificates" ? (theme === 'dark' ? 'text-white bg-gray-800' : 'text-gray-900 bg-neutral-100') : ''}`}
+                onClick={() => handleLinkClick("certificates")}
+              >
+                Certification
               </ScrollLink>
               <div className="flex items-center space-x-2">
                 <a
@@ -341,19 +341,6 @@ function Nav() {
                 Skills
               </ScrollLink>
               <ScrollLink
-                to="certificates"
-                smooth={true}
-                duration={500}
-                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-300 cursor-pointer ${
-                  theme === 'dark'
-                    ? 'text-neutral-300 hover:text-white hover:bg-gray-800'
-                    : 'text-neutral-700 hover:text-gray-900 hover:bg-neutral-100'
-                }`}
-                onClick={() => handleLinkClick("certificates")}
-              >
-                Certification
-              </ScrollLink>
-              <ScrollLink
                 to="experience"
                 smooth={true}
                 duration={500}
@@ -378,6 +365,19 @@ function Nav() {
                 onClick={() => handleLinkClick("projects")}
               >
                 Projects
+              </ScrollLink>
+              <ScrollLink
+                to="certificates"
+                smooth={true}
+                duration={500}
+                className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-300 cursor-pointer ${
+                  theme === 'dark'
+                    ? 'text-neutral-300 hover:text-white hover:bg-gray-800'
+                    : 'text-neutral-700 hover:text-gray-900 hover:bg-neutral-100'
+                }`}
+                onClick={() => handleLinkClick("certificates")}
+              >
+                Certification
               </ScrollLink>
             </div>
           </div>

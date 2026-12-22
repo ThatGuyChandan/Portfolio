@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 import "./App.css";
-import About from "./components/About";
-import Certifiacte from "./components/Certificate";
-import Footer from "./components/Footer";
 import Home from "./components/Home";
 import NavBar from "./components/NavBar";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
-import Experience from "./components/Experience";
+
+const About = lazy(() => import("./components/About"));
+const Skills = lazy(() => import("./components/Skills"));
+const Experience = lazy(() => import("./components/Experience"));
+const Projects = lazy(() => import("./components/Projects"));
+const Certifiacte = lazy(() => import("./components/Certificate"));
+const Footer = lazy(() => import("./components/Footer"));
+const GameHUD = lazy(() => import("./components/GameHUD"));
 
 function App() {
   const [theme, setTheme] = useState("dark");
@@ -33,24 +35,27 @@ function App() {
         <section id="home">
           <Home />
         </section>
-        <section id="about">
-          <About />
-        </section>
-        <section id="skills">
-          <Skills />
-        </section>
-        <section id="experience">
-          <Experience />
-        </section>
-        <section id="projects">
-          <Projects />
-        </section>
-        <section id="certificates">
-          <Certifiacte />
-        </section>
-        <section id="footer">
-          <Footer />
-        </section>
+        <Suspense fallback={<div className="py-20 text-center text-sm text-gray-400">Loading section...</div>}>
+          <section id="about">
+            <About />
+          </section>
+          <section id="skills">
+            <Skills />
+          </section>
+          <section id="experience">
+            <Experience />
+          </section>
+          <section id="projects">
+            <Projects />
+          </section>
+          <section id="certificates">
+            <Certifiacte />
+          </section>
+          <section id="footer">
+            <Footer />
+          </section>
+          <GameHUD />
+        </Suspense>
       </div>
     </ThemeProvider>
   );

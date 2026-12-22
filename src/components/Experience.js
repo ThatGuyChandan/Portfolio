@@ -47,10 +47,11 @@ const Experience = () => {
   ];
 
   const isDark = theme === 'dark';
+  const cardDark = !isDark;
 
   return (
     <section
-      className={`${isDark ? 'bg-gray-900' : 'bg-gray-50'} py-12`}
+      className={`${isDark ? 'bg-gray-900' : 'bg-gray-50'} py-16 sm:py-20`}
       id="experience"
     >
       <div className="flex-grow flex flex-col justify-center max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,129 +59,181 @@ const Experience = () => {
           <h2 className="text-base font-bold tracking-widest uppercase text-blue-500">
             Experience
           </h2>
-          <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold mt-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+          <h1 className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold mt-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
             My Professional Journey
           </h1>
         </div>
 
-        <div className="space-y-5">
+        {/* Vertical Timeline */}
+        <div className="relative pl-6 sm:pl-10 space-y-6">
+          {/* Timeline Rail */}
+          <div
+            aria-hidden="true"
+            className={`absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 ${
+              isDark
+                ? 'bg-gradient-to-b from-cyan-400/70 via-blue-500/40 to-slate-800'
+                : 'bg-gradient-to-b from-blue-500 via-blue-300 to-gray-200'
+            }`}
+          />
+
           {experiences.map((exp) => {
             const isExpanded = expandedId === exp.id;
+            const isCurrent = exp.duration.toLowerCase().includes("present");
 
             return (
-              <div
-                key={exp.id}
-                className={`rounded-xl shadow-lg transition-all duration-300 overflow-hidden ${
-                  isDark ? 'bg-white' : 'bg-gray-900'
-                } ${isExpanded ? 'ring-2 ring-blue-500/60' : 'hover:scale-[1.01]'}`}
-              >
-                {/* Clickable Summary Header */}
-                <button
-                  type="button"
-                  onClick={() => toggleExpand(exp.id)}
-                  aria-expanded={isExpanded}
-                  className="w-full text-left p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none"
+              <div key={exp.id} className="relative">
+                {/* Timeline Node Dot */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-6 sm:-left-9 top-7 flex h-4 w-4 items-center justify-center rounded-full border-2 ${
+                    isCurrent
+                      ? isDark
+                        ? 'border-emerald-400 bg-slate-900 shadow-[0_0_12px_rgba(52,211,153,0.7)]'
+                        : 'border-emerald-500 bg-white shadow-[0_0_10px_rgba(16,185,129,0.5)]'
+                      : isDark
+                        ? 'border-blue-400 bg-slate-900'
+                        : 'border-blue-500 bg-white'
+                  }`}
                 >
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <h3 className={`text-xl sm:text-2xl font-bold ${
-                        isDark ? 'text-gray-900' : 'text-white'
-                      }`}>
-                        {exp.role}
-                      </h3>
-                      {exp.type && (
-                        <span className={`text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                          isDark
-                            ? 'bg-blue-100 text-blue-700'
-                            : 'bg-blue-900/50 text-blue-300'
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isCurrent ? 'bg-emerald-400 animate-pulse' : 'bg-blue-400'
+                    }`}
+                  />
+                </span>
+
+                {/* Experience Card */}
+                <div
+                  className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                    cardDark
+                      ? 'bg-slate-900 border-slate-700/80 hover:border-cyan-400/50 shadow-lg'
+                      : 'bg-white border-gray-200 hover:border-blue-400 shadow-lg'
+                  } ${
+                    isExpanded
+                      ? cardDark
+                        ? 'border-cyan-400/60 shadow-[0_0_24px_rgba(34,211,238,0.12)]'
+                        : 'ring-2 ring-blue-500/40 border-blue-400'
+                      : ''
+                  }`}
+                >
+                  {/* Clickable Summary Header */}
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(exp.id)}
+                    aria-expanded={isExpanded}
+                    className="w-full text-left p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 focus:outline-none"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                        <h3 className={`text-lg sm:text-2xl font-bold ${
+                          cardDark ? 'text-white' : 'text-gray-900'
                         }`}>
-                          {exp.type}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className={`text-base sm:text-lg flex flex-wrap items-center gap-x-2 gap-y-1 ${
-                      isDark ? 'text-gray-700' : 'text-gray-300'
-                    }`}>
-                      <span className="font-semibold">{exp.company}</span>
-                      {exp.companyLinkedIn && (
-                        <a
-                          href={exp.companyLinkedIn}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          aria-label={`${exp.company} LinkedIn`}
-                          className={`inline-flex items-center hover:text-blue-500 transition-colors duration-200 ${
-                            isDark ? 'text-blue-600' : 'text-blue-400'
-                          }`}
-                        >
-                          <FaLinkedin className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </a>
-                      )}
-                    </div>
-
-                    <div className={`flex flex-wrap items-center gap-x-5 gap-y-1 text-sm ${
-                      isDark ? 'text-gray-600' : 'text-gray-400'
-                    }`}>
-                      <span className="inline-flex items-center">
-                        <FaClock className="mr-1.5 flex-shrink-0" />
-                        <span className="font-medium">{exp.duration}</span>
-                      </span>
-                      <span className="inline-flex items-center">
-                        <FaMapMarkerAlt className="mr-1.5 flex-shrink-0" />
-                        <span>
-                          {exp.location}
-                          {exp.workType && (
-                            <> · <span className="font-medium">{exp.workType}</span></>
-                          )}
-                        </span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className={`flex items-center gap-2 self-start sm:self-center flex-shrink-0 text-sm font-medium ${
-                    isDark ? 'text-blue-600' : 'text-blue-400'
-                  }`}>
-                    <span>{isExpanded ? 'Hide details' : 'View details'}</span>
-                    <FaChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        isExpanded ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </div>
-                </button>
-
-                {/* Expandable Details */}
-                <AnimatePresence initial={false}>
-                  {isExpanded && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: 'easeInOut' }}
-                      className="overflow-hidden"
-                    >
-                      <div className={`px-6 sm:px-8 pb-6 sm:pb-8 pt-4 border-t ${
-                        isDark ? 'border-gray-200' : 'border-gray-800'
-                      }`}>
-                        <h4 className={`text-xs font-bold uppercase tracking-wider mb-3 ${
-                          isDark ? 'text-gray-500' : 'text-gray-400'
-                        }`}>
-                          Key Responsibilities &amp; Impact
-                        </h4>
-                        <ul className={`list-disc pl-5 space-y-2.5 ${
-                          isDark ? 'text-gray-700' : 'text-gray-300'
-                        }`}>
-                          {exp.responsibilities.map((responsibility, index) => (
-                            <li key={index} className="leading-relaxed">
-                              {responsibility}
-                            </li>
-                          ))}
-                        </ul>
+                          {exp.role}
+                        </h3>
+                        {exp.type && (
+                          <span className={`text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                            cardDark
+                              ? 'bg-blue-500/15 text-cyan-300 border-blue-500/30'
+                              : 'bg-blue-50 text-blue-700 border-blue-200'
+                          }`}>
+                            {exp.type}
+                          </span>
+                        )}
+                        {isCurrent && (
+                          <span className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                            cardDark
+                              ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                              : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          }`}>
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            Active
+                          </span>
+                        )}
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+
+                      <div className={`text-base sm:text-lg flex flex-wrap items-center gap-x-2 gap-y-1 ${
+                        cardDark ? 'text-slate-200' : 'text-gray-700'
+                      }`}>
+                        <span className="font-semibold">{exp.company}</span>
+                        {exp.companyLinkedIn && (
+                          <a
+                            href={exp.companyLinkedIn}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            aria-label={`${exp.company} LinkedIn`}
+                            className={`inline-flex items-center hover:text-cyan-400 transition-colors duration-200 ${
+                              cardDark ? 'text-blue-400' : 'text-blue-600'
+                            }`}
+                          >
+                            <FaLinkedin className="w-4 h-4 sm:w-5 sm:h-5" />
+                          </a>
+                        )}
+                      </div>
+
+                      <div className={`flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm ${
+                        cardDark ? 'text-slate-400' : 'text-gray-500'
+                      }`}>
+                        <span className="inline-flex items-center">
+                          <FaClock className="mr-1.5 flex-shrink-0 text-blue-400" />
+                          <span className="font-medium">{exp.duration}</span>
+                        </span>
+                        <span className="inline-flex items-center">
+                          <FaMapMarkerAlt className="mr-1.5 flex-shrink-0 text-blue-400" />
+                          <span>
+                            {exp.location}
+                            {exp.workType && (
+                              <> · <span className="font-medium">{exp.workType}</span></>
+                            )}
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className={`flex items-center gap-2 self-start sm:self-center flex-shrink-0 text-xs sm:text-sm font-medium ${
+                      cardDark ? 'text-cyan-400' : 'text-blue-600'
+                    }`}>
+                      <span>{isExpanded ? 'Hide details' : 'View details'}</span>
+                      <FaChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </div>
+                  </button>
+
+                  {/* Expandable Details */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: 'easeInOut' }}
+                        className="overflow-hidden"
+                      >
+                        <div className={`px-5 sm:px-7 pb-5 sm:pb-7 pt-4 border-t ${
+                          cardDark ? 'border-slate-800' : 'border-gray-100'
+                        }`}>
+                          <h4 className={`text-xs font-mono font-bold uppercase tracking-wider mb-3 ${
+                            cardDark ? 'text-slate-400' : 'text-gray-500'
+                          }`}>
+                            Key Responsibilities &amp; Impact
+                          </h4>
+                          <ul className={`list-disc pl-5 space-y-2.5 text-sm sm:text-base ${
+                            cardDark ? 'text-slate-300' : 'text-gray-700'
+                          }`}>
+                            {exp.responsibilities.map((responsibility, index) => (
+                              <li key={index} className="leading-relaxed">
+                                {responsibility}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               </div>
             );
           })}
