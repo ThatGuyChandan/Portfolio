@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Typewriter from "typewriter-effect";
 import { FiGithub, FiLinkedin, FiCode } from "react-icons/fi";
@@ -9,12 +9,42 @@ const Home = () => {
   const ySlow = useTransform(scrollY, [0, 600], [0, 80]);
   const yFast = useTransform(scrollY, [0, 600], [0, 140]);
   const opacity = useTransform(scrollY, [0, 400], [1, 0.2]);
+  const spotlightRef = useRef(null);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handleMouseMove = (e) => {
+    if (!spotlightRef.current) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - 300;
+    const y = e.clientY - rect.top - 300;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      if (spotlightRef.current) {
+        spotlightRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      }
+    });
+  };
 
   return (
     <section
       id="home"
+      onMouseMove={handleMouseMove}
       className="relative min-h-screen pt-24 overflow-hidden bg-slate-950"
     >
+      {/* GPU-composited Cursor Spotlight (zero React re-renders) */}
+      <div
+        ref={spotlightRef}
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute top-0 left-0 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle_at_center,rgba(34,211,238,0.11),transparent_65%)] will-change-transform"
+        style={{ transform: "translate3d(35vw, 15vh, 0)" }}
+      />
       {/* Background gradient layers - GPU friendly radial glow */}
       <motion.div
         style={{ y: ySlow }}
@@ -47,9 +77,9 @@ const Home = () => {
             />
           </div>
           <p className="text-lg text-white/75 max-w-xl">
-            I build fast, thoughtful software across the stack exploring new
+            I build fast, thoughtful software across the stack—exploring new
             technologies, solving hard problems, and turning ideas into
-            real world products.
+            real-world products.
           </p>
           <div className="flex gap-3">
             <ScrollLink

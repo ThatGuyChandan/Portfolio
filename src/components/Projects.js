@@ -194,7 +194,7 @@ const Projects = () => {
             href="https://github.com/ThatGuyChandan"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 rounded-xl text-base font-medium text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 shadow-lg shadow-blue-500/20 transition-all"
+            className="inline-flex items-center px-6 py-3 rounded-xl text-base font-medium text-white bg-blue-500 hover:bg-blue-600 shadow-lg shadow-blue-500/25 transition-colors"
           >
             Visit GitHub
             <ArrowRight className="ml-2.5 h-5 w-5" aria-hidden="true" />

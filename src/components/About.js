@@ -219,7 +219,7 @@ const About = () => {
                     href="https://drive.google.com/file/d/1hLYZvLThBsobtXyW2b0W1OhRZ6Kl0KSC/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-semibold py-2.5 px-5 text-sm shadow-md shadow-blue-500/20 transition-all"
+                    className="flex items-center justify-center gap-2 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 px-5 text-sm shadow-lg shadow-blue-500/25 transition-colors"
                   >
                     <FaFileAlt className="text-base" />
                     Resume
