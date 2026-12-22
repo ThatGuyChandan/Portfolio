@@ -45,11 +45,7 @@ const Footer = () => {
   return (
     <footer
       id="contact"
-      className={`border-t transition-colors ${
-        surfaceDark
-          ? "bg-slate-950 text-white border-slate-800/80"
-          : "bg-white text-gray-900 border-gray-200"
-      }`}
+      className="bg-gray-900 text-white transition-colors"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -89,7 +85,7 @@ const Footer = () => {
               <div
                 className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5 ${
                   surfaceDark
-                    ? "bg-slate-900/75 border-slate-800"
+                    ? "bg-slate-800/60 border-slate-700/80"
                     : "bg-white border-gray-200 shadow-sm"
                 }`}
               >
@@ -131,7 +127,7 @@ const Footer = () => {
               <div
                 className={`flex items-center gap-3 rounded-xl border p-3.5 ${
                   surfaceDark
-                    ? "bg-slate-900/75 border-slate-800"
+                    ? "bg-slate-800/60 border-slate-700/80"
                     : "bg-white border-gray-200 shadow-sm"
                 }`}
               >
@@ -159,7 +155,7 @@ const Footer = () => {
               onSubmit={handleSubmit}
               className={`rounded-2xl border p-6 sm:p-8 space-y-4 shadow-xl ${
                 surfaceDark
-                  ? "bg-slate-900/75 border-slate-800"
+                  ? "bg-slate-800/60 border-slate-700/80"
                   : "bg-white border-gray-200"
               }`}
             >
