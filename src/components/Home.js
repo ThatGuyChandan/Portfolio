@@ -77,7 +77,7 @@ const Home = () => {
             />
           </div>
           <p className="text-lg text-white/75 max-w-xl">
-            I build fast, thoughtful software across the stack—exploring new
+            I build fast, thoughtful software across the stack exploring new
             technologies, solving hard problems, and turning ideas into
             real-world products.
           </p>

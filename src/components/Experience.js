@@ -14,11 +14,11 @@ const Experience = () => {
   const experiences = [
     {
       id: 1,
-      role: "Full Stack Developer Intern",
+      role: "Full Stack Developer",
       company: "Zversal Pvt. Ltd.",
       companyLinkedIn: null,
       type: "Internship",
-      duration: "May 2026 - Present",
+      duration: "May 2026 - Dec 2026",
       location: "Mohali, India",
       workType: null,
       responsibilities: [
